@@ -32,8 +32,8 @@ if (productsSection) productsSection.scrollIntoView({ behavior: "smooth" });
 };
 
 return (
-<div className="p-4">
-    <header className="bg-linear-to-r from-blue-200 to-indigo-900 text-gray-900 py-12 px-4 text-center rounded-b-lg shadow-md mb-10 dark:text-white">
+<div className="min-h-screen transition-colors duration-500 bg-white dark:bg-gray-900 text-black dark:text-white p-4">
+    <header className="bg-gradient-to-r from-blue-200 to-indigo-900 dark:from-gray-800 dark:to-gray-900 text-gray-900 dark:text-white py-48 px-1 text-center rounded-b-lg shadow-md mb-10">
     <h1 className="text-4xl md:text-5xl font-bold mb-4">Welcome to MyStore</h1>
     <p className="text-lg md:text-xl mb-6">
         Discover the best products at amazing prices. Shop your favorite today!
@@ -42,7 +42,7 @@ return (
     <a
         href="#products"
         onClick={scrollToProducts}
-        className="inline-block bg-white text-blue-600 font-semibold px-6 py-3 rounded-lg shadow hover:bg-gray-100 transition"
+        className="inline-block bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 font-semibold px-6 py-3 rounded-lg shadow hover:bg-gray-100 dark:hover:bg-gray-600 transition"
     >
         Shop Now
     </a>
@@ -62,7 +62,9 @@ return (
         onChange={(e) => setSelectedCategory(e.target.value)}
     >
         {categories.map((cat) => (
-        <option key={cat} value={cat}>{cat}</option>
+        <option key={cat} value={cat}>
+            {cat}
+        </option>
         ))}
     </select>
     <select
@@ -77,11 +79,18 @@ return (
     </select>
     </div>
 
-    <div id="products" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <div
+    id="products"
+    className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+    >
     {filteredProducts.length > 0 ? (
-        filteredProducts.map((product) => <ProductCard key={product.id} product={product} />)
+        filteredProducts.map((product) => (
+        <ProductCard key={product.id} product={product} />
+        ))
     ) : (
-        <p className="text-gray-500 dark:text-gray-300 col-span-full">No products found.</p>
+        <p className="text-gray-500 dark:text-gray-300 col-span-full">
+        No products found.
+        </p>
     )}
     </div>
 </div>

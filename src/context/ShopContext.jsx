@@ -46,7 +46,6 @@ export const ShopProvider = ({ children }) => {
     localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
   };
 
-  // === Theme State ===
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem("darkMode");
     return saved ? JSON.parse(saved) : false;

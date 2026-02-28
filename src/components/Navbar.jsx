@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { FaShoppingCart, FaHeart, FaMoon, FaSun, FaUser } from "react-icons/fa";
 import { useShop } from "../context/ShopContext";
 
-// Profile/Login Modal
 const ProfileModal = ({ onClose, login, signup }) => {
   const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState("");
@@ -70,7 +69,6 @@ const Navbar = () => {
     else navigate(path);
   };
 
-  //  toggle for Tailwind dark mode
   const handleToggleTheme = () => {
     toggleTheme();
     document.documentElement.classList.toggle("dark");
@@ -87,7 +85,6 @@ const Navbar = () => {
       </Link>
 
       <div className="flex items-center gap-4">
-        {/* Dark Mode Button */}
         <button
           onClick={handleToggleTheme}
           className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition"
@@ -95,7 +92,6 @@ const Navbar = () => {
           {darkMode ? <FaSun className="text-yellow-400" /> : <FaMoon />}
         </button>
 
-        {/* Wishlist */}
         <div className="relative cursor-pointer" onClick={() => handleProtectedRoute("/wishlist")}>
           <FaHeart className="text-pink-500 hover:scale-110 hover:text-pink-600 transition" size={24} />
           {wishlist.length > 0 && (
@@ -105,7 +101,6 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Cart */}
         <div className="relative cursor-pointer" onClick={() => handleProtectedRoute("/cart")}>
           <FaShoppingCart className="text-blue-500 hover:scale-110 hover:text-blue-600 transition" size={24} />
           {cart.length > 0 && (
@@ -115,7 +110,6 @@ const Navbar = () => {
           )}
         </div>
 
-        {/* Profile */}
         <div className="relative">
           {user ? (
             <div className="flex items-center gap-2 dark:text-white">
